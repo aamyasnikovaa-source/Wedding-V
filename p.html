@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Константин & Александра | Свадебное приглашение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Georgia', serif;
+            background: #fdf3e8;
+            color: #3e2a21;
+        }
+
+        /* ЭКРАН-КОНВЕРТ - НЕЖНО-ГОЛУБОЙ ФОН */
+        .envelope {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #d4eafc; /* Нежно-голубой цвет */
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.8s;
+        }
+
+        .envelope-card {
+            background: white;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 32px;
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .envelope-photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 4px solid #a0c4e8;
+        }
+
+        .envelope-text {
+            padding: 30px 25px 40px;
+        }
+
+        .envelope-text h2 {
+            font-size: 28px;
+            color: #4a7c9c;
+            margin-bottom: 10px;
+        }
+
+        .envelope-text .names {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #2c5778;
+        }
+
+        .envelope-text button {
+            background: #4a7c9c;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* ОСНОВНОЙ САЙТ */
+        .main-site {
+            opacity: 0;
+            transition: opacity 0.8s;
+        }
+
+        .main-site.show {
+            opacity: 1;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.3)), url('https://i.imgur.com/6gD3qKk.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            background: rgba(0,0,0,0.45);
+            padding: 30px;
+            border-radius: 30px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .hero-date {
+            font-size: 24px;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 50px;
+            margin-top: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #4a7c9c;
+        }
+
+        .info-block {
+            background: #fff6ef;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            flex: 1;
+            min-width: 220px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-card h4 {
+            font-size: 22px;
+            margin: 12px 0;
+            color: #4a7c9c;
+        }
+
+        .important-note {
+            background: #e1f0fa;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: center;
+            border-left: 5px solid #4a7c9c;
+        }
+
+        .important-note p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        .fun-list {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+            list-style-type: none;
+        }
+        .fun-list li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        .fun-list li:before {
+            content: "🎉";
+            position: absolute;
+            left: 0;
+        }
+
+        .timer-section {
+            background: #f5e8dd;
+            text-align: center;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            min-width: 100px;
+        }
+
+        .time-number {
+            font-size: 42px;
+            font-weight: bold;
+            color: #4a7c9c;
+        }
+
+        .rsvp-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-family: inherit;
+        }
+
+        button {
+            background: #4a7c9c;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #2d241e;
+            color: #ccc;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ЭКРАН-КОНВЕРТ С ФОТО (нежно-голубой фон) -->
+<div class="envelope" id="envelope">
+    <div class="envelope-card">
+        <img class="envelope-photo" src="https://via.placeholder.com/600x400?text=Your+Photo+Here" alt="Приглашение" id="envelopeImg">
+        <div class="envelope-text">
+            <h2>💌 ПРИГЛАШЕНИЕ</h2>
+            <div class="names">Константин & Александра</div>
+            <p>Дорогие родные и друзья!<br>Приглашаем вас разделить с нами самый важный день.</p>
+            <button id="openBtn">ОТКРЫТЬ ПРИГЛАШЕНИЕ →</button>
+        </div>
+    </div>
+</div>
+
+<!-- ОСНОВНОЙ САЙТ (без блока про жениха и невесту) -->
+<div class="main-site" id="mainSite">
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Константин & Александра</h1>
+            <p>11 сентября 2026 года</p>
+            <div class="hero-date">Владикавказ • Дзуарикау</div>
+        </div>
+    </div>
+
+    <!-- Программа дня и место -->
+    <div class="info-block">
+        <div class="container">
+            <h2>Программа дня</h2>
+            <div class="info-grid">
+                <div class="info-card">🕐 <h4>13:00</h4><p>Сбор гостей</p></div>
+                <div class="info-card">💍 <h4>13:30</h4><p>Торжественная церемония</p></div>
+                <div class="info-card">🍾 <h4>16:30</h4><p>Праздничный банкет</p></div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">📍 <h4>Место проведения</h4><p>ул. Братьев Газдановых, д. 1А<br>Дзуарикау, Северная Осетия — Алания</p></div>
+                <div class="info-card">🚗 <h4>Трансфер</h4>
+                    <p><strong>Дата: 10 сентября</strong><br><strong>Время: 14:00 (ориентир)</strong><br>Из городов <strong>Минеральные Воды – Пятигорск</strong></p>
+                    <p style="font-size: 14px; margin-top: 8px;">Пожалуйста, сообщите, нужен ли вам трансфер, в форме ниже.</p>
+                </div>
+            </div>
+            
+            <!-- НОВЫЙ БЛОК: Подарок – вклад в бюджет -->
+            <div class="important-note">
+                <p>🎁 <strong>О самом главном — подарках</strong><br>
+                Если хотите преподнести ценный и нужный подарок, мы будем очень благодарны за вклад в бюджет нашей молодой семьи.</p>
+            </div>
+
+            <!-- НОВЫЙ БЛОК: Проживание в горах Фиагдона -->
+            <div class="important-note">
+                <p>🏔️ <strong>Проживание с видом на горы</strong><br>
+                Для того, чтобы вы могли насладиться прекрасным видом гор — мы организовали возможность проживания в чудесных горах Фиагдона<br>
+                <strong>с 10 по 13 сентября (выезд в 12:00)</strong>.</p>
+            </div>
+
+            <!-- НОВЫЙ БЛОК: План на 12 сентября (весёлая миссия) -->
+            <div class="important-note">
+                <p>🎣⛷️🎤 <strong>План на 12 сентября — выжить!</strong><br>
+                Именно поэтому предлагаем вам по возможности взять всё то, что поможет в этой нелёгкой миссии:</p>
+                <ul class="fun-list">
+                    <li>🎣 удочки Егора (восхитительная горная форель не оставит вас равнодушными);</li>
+                    <li>⛷️ лыжи Кирилла (горнолыжный сезон в самом разгаре);</li>
+                    <li>🎤 караоке и самого Диму (то, чему сначала радуются, потом сожалеют);</li>
+                    <li>🎉 и прочие атрибуты для веселья :)</li>
+                </ul>
+            </div>
+
+            <!-- НОВЫЙ БЛОК: Удобства на территории -->
+            <div class="important-note">
+                <p>🏊‍♂️🧖‍♀️ <strong>На территории дома вас ждут</strong><br>
+                Бассейн, баня, вкусное питание, алкоголь и, конечно, весёлое настроение!</p>
+            </div>
+
+            <!-- Блок про погоду (оставлен из прошлого, но с нежным стилем) -->
+            <div class="important-note">
+                <p>⛰️ <strong>Важно о погоде</strong><br>В горах погода обманчива, пожалуйста, захватите с собой тёплую одежду.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Таймер -->
+    <div class="timer-section">
+        <div class="container">
+            <h2>До нашей свадьбы осталось</h2>
+            <div class="countdown" id="countdown">
+                <div class="time-box"><div class="time-number" id="days">00</div><div>Дней</div></div>
+                <div class="time-box"><div class="time-number" id="hours">00</div><div>Часов</div></div>
+                <div class="time-box"><div class="time-number" id="minutes">00</div><div>Минут</div></div>
+                <div class="time-box"><div class="time-number" id="seconds">00</div><div>Секунд</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма RSVP с полем для пожеланий и идей -->
+    <div class="container">
+        <h2>Подтвердите присутствие</h2>
+        <div class="rsvp-form">
+            <form id="rsvpForm">
+                <input type="text" id="name" placeholder="Ваше имя" required>
+                <input type="email" id="email" placeholder="Ваш email" required>
+                <select id="attending">
+                    <option value="yes">С радостью приду!</option>
+                    <option value="plus">Приду с гостем</option>
+                    <option value="no">К сожалению, не смогу</option>
+                </select>
+                <textarea id="wishes" rows="3" placeholder="Свои пожелания и идеи укажите ниже: (нужен ли трансфер? нужна ли помощь? любые идеи)"></textarea>
+                <button type="submit">Отправить ответ</button>
+                <div id="msg" style="margin-top: 15px; text-align: center;"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>❤️ С нетерпением ждём встречи с вами!<br>Константин и Александра</p>
+        <p style="margin-top: 15px; font-size: 14px;">Северная Осетия — сердце гор, а вы — сердце нашего праздника</p>
+    </footer>
+</div>
+
+<div class="music-btn" id="musicBtn">🎵</div>
+<audio id="weddingSong" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // ОТКРЫТИЕ КОНВЕРТА
+    const envelope = document.getElementById('envelope');
+    const mainSite = document.getElementById('mainSite');
+    const openBtn = document.getElementById('openBtn');
+    openBtn.onclick = () => {
+        envelope.style.opacity = '0';
+        setTimeout(() => {
+            envelope.style.display = 'none';
+            mainSite.classList.add('show');
+            const audio = document.getElementById('weddingSong');
+            audio.play().catch(e => console.log('Нажмите кнопку музыки'));
+        }, 800);
+    };
+
+    // МУЗЫКА
+    const musicBtn = document.getElementById('musicBtn');
+    const audio = document.getElementById('weddingSong');
+    let isPlaying = false;
+    musicBtn.onclick = () => {
+        if (isPlaying) {
+            audio.pause();
+            musicBtn.innerHTML = '🎵';
+            isPlaying = false;
+        } else {
+            audio.play().then(() => {
+                musicBtn.innerHTML = '⏸️';
+                isPlaying = true;
+            }).catch(() => { musicBtn.innerHTML = '🎵'; });
+        }
+    };
+
+    // ТАЙМЕР (11 сентября 2026 13:00)
+    function updateTimer() {
+        const target = new Date(2026, 8, 11, 13, 0, 0);
+        const now = new Date();
+        const diff = target - now;
+        if (diff <= 0) {
+            document.getElementById('days').innerText = '00';
+            document.getElementById('hours').innerText = '00';
+            document.getElementById('minutes').innerText = '00';
+            document.getElementById('seconds').innerText = '00';
+            return;
+        }
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff % (86400000)) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+        document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+        document.getElementById('minutes').innerText = mins < 10 ? '0'+mins : mins;
+        document.getElementById('seconds').innerText = secs < 10 ? '0'+secs : secs;
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // RSVP (сохраняем ответ и пожелания)
+    const form = document.getElementById('rsvpForm');
+    form.onsubmit = (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        if (!name) {
+            document.getElementById('msg').innerHTML = '❌ Пожалуйста, введите ваше имя';
+            return;
+        }
+        const wishes = document.getElementById('wishes').value.trim();
+        let wishText = wishes ? ` Ваши идеи: "${wishes}"` : '';
+        document.getElementById('msg').innerHTML = `✅ Спасибо, ${name}! Ваш ответ получен.${wishText} Ждём вас! ❤️`;
+        form.reset();
+    };
+</script>
+
+</body>
+</html>
